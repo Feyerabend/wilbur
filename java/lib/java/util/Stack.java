@@ -1,0 +1,9 @@
+package java.util;
+
+public class Stack extends Vector {
+    public Object push(Object o) { addElement(o); return o; }
+    public synchronized Object pop() { Object o = peek(); removeElementAt(size() - 1); return o; }
+    public synchronized Object peek() { if (size() == 0) throw new EmptyStackException(); return elementAt(size() - 1); }
+    public boolean empty() { return size() == 0; }
+    public int search(Object o) { int i = lastIndexOf(o); return i < 0 ? -1 : size() - i; }
+}

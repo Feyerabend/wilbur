@@ -1,0 +1,84 @@
+% A History of the Web, the book. Compile with: make book  (runs tectonic)
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=6.5in,paperheight=9.5in,top=.95in,bottom=.85in,headsep=.25in,inner=.95in,outer=.95in]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmonofont{lmmono10-regular.otf}[Scale=.95,ItalicFont=lmmono10-italic.otf,BoldFont=lmmonolt10-bold.otf,BoldItalicFont=lmmonolt10-boldoblique.otf]
+\usepackage{xcolor,pagecolor}
+\usepackage{microtype,graphicx,array,booktabs,longtable,caption,float,fancyvrb,enumitem,titlesec,fancyhdr,xurl}
+\definecolor{cover}{HTML}{FFFFF0}\definecolor{link}{HTML}{0B3D91}
+\usepackage[colorlinks,linkcolor=link,urlcolor=link,pdftitle={A History of the Web},bookmarksnumbered]{hyperref}
+\graphicspath{{../www/}}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1\linewidth}}
+\newcommand{\code}[1]{{\ttfamily #1}}
+\makeatletter\newcommand{\years}[1]{{\noindent\large\itshape\color{black!60}#1\par}\vspace{.8\baselineskip}\@afterheading}\makeatother
+\newcommand{\address}[1]{{\footnotesize\ttfamily\color{black!60}\nolinkurl{#1}}}
+\newcommand{\sitebar}[1]{\textcolor{link}{\rule{.0018\textwidth}{0pt}\rule{\dimexpr .00172\textwidth*#1\relax}{1.2ex}}}
+\newcommand{\shot}[2]{{\setlength{\fboxsep}{0pt}\fcolorbox{black!40}{white}{\includegraphics[width=#2\linewidth]{#1}}}}
+\newcommand{\swatch}[2]{\setlength{\fboxsep}{0pt}\fcolorbox{black!50}{html#1}{\rule{0pt}{1.6ex}\rule{1.6ex}{0pt}}~#2}
+% The sixteen colors of HTML 3.2
+\definecolor{htmlblack}{HTML}{000000}\definecolor{htmlgreen}{HTML}{008000}\definecolor{htmlsilver}{HTML}{C0C0C0}
+\definecolor{htmllime}{HTML}{00FF00}\definecolor{htmlgray}{HTML}{808080}\definecolor{htmlolive}{HTML}{808000}
+\definecolor{htmlwhite}{HTML}{FFFFFF}\definecolor{htmlyellow}{HTML}{FFFF00}\definecolor{htmlmaroon}{HTML}{800000}
+\definecolor{htmlnavy}{HTML}{000080}\definecolor{htmlred}{HTML}{FF0000}\definecolor{htmlblue}{HTML}{0000FF}
+\definecolor{htmlpurple}{HTML}{800080}\definecolor{htmlteal}{HTML}{008080}\definecolor{htmlfuchsia}{HTML}{FF00FF}
+\definecolor{htmlaqua}{HTML}{00FFFF}
+
+\titleformat{\chapter}[display]{\normalfont}{\color{black!60}\large\chaptertitlename\ \thechapter}{.6ex}{\Huge\bfseries\raggedright}
+\titlespacing*{\chapter}{0pt}{12pt}{1.2ex}
+\titleformat{\section}{\normalfont\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\bfseries}{}{0pt}{}
+\setcounter{secnumdepth}{0}\setcounter{tocdepth}{0}
+\setlist{itemsep=.25ex,topsep=.6ex}
+\setlist[itemize]{leftmargin=1.2em}
+\setlist[description]{font=\normalfont\bfseries,leftmargin=1.2em,itemsep=1ex}
+\captionsetup{font={small,it},labelformat=empty,skip=6pt}
+\fvset{fontsize=\footnotesize,xleftmargin=1.2em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.12}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\small\itshape\nouppercase{\leftmark}}\fancyhead[R]{\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\pagecolor{cover}                             % the picture's own background
+\centering\vspace*{.16\textheight}
+{\Huge\bfseries A History of the Web\par}\vspace{1.2em}
+{\large\itshape 1945 to 2026\par}\vspace{4em}
+\includegraphics[width=.38\textwidth]{globe.png}\par
+\vfill
+{\parbox{.8\textwidth}{\centering From a desk imagined in 1945 to machines that read pages for us: who built the World
+Wide Web, what they were trying to do, and what happened to it.}\par}
+\vspace*{.06\textheight}
+\end{titlepage}
+\nopagecolor
+\tableofcontents
+\mainmatter
+\input{chapters/before}
+\input{chapters/cern}
+\input{chapters/mosaic}
+\input{chapters/wars}
+\input{chapters/boom}
+\input{chapters/web2}
+\input{chapters/mobile}
+\input{chapters/trust}
+\input{chapters/now}
+\appendix
+\input{chapters/dates}
+\input{chapters/html}
+\input{chapters/http}
+\input{chapters/sources}
+
+\backmatter
+\chapter{About this book}
+The chapters were first a set of Web pages, written in HTML~3.2, the language of January 1997. They are in the
+folder \code{www}, and the \LaTeX\ of this book is made from them. The book was set with Tectonic in \TeX\ Gyre Pagella.
+
+The pages pictured in the chapters are invented. They were made for this history in the style of their years, and no real
+site looked exactly like them. The windows with gray buttons are Wilbur, a small browser of 1997 written in C, which comes
+with the pages. The pictures marked “a browser of today” were made with Apple’s WebKit.
+\end{document}

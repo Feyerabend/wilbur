@@ -1,0 +1,93 @@
+% Made from www/html.html by chapters.py: change the page, not this file.
+\chapter{HTML}\label{ch:html}
+
+\section{Borrowed from SGML}
+
+HTML looks the way it does because of SGML, a standard for marking up documents by what their parts
+\emph{are}. Headings \code{H1} to \code{H6}, the paragraph \code{P} and the lists \code{OL},
+\code{UL} and \code{LI} all came from SGML practice. The part Berners-Lee added was the anchor, and
+with it the address:
+\begin{Verbatim}
+<A HREF="http://info.cern.ch/">a link</A>
+\end{Verbatim}
+
+From SGML also comes a habit that puzzles later readers: many end tags may be left out. A paragraph
+ends when the next one starts, because a paragraph cannot contain a paragraph. The rules are written
+in a \emph{document type definition}, or DTD. Browsers rarely read it. They were written to show
+\emph{something} for any input, and authors came to depend on that.
+
+\section{Structure against looks}
+
+A heading says what a line is and leaves its looks to the browser. \code{\textless{}FONT
+SIZE=5\textgreater{}} says how it looks and leaves its meaning to nobody. Authors wanted control
+over looks, Netscape gave it to them, and HTML 3.2 wrote it down. Style sheets were the way out, but
+in January 1997 they were a month old and hardly any browser had them. So 3.2 reserves the
+\code{STYLE} and \code{SCRIPT} tags and asks browsers to hide what is in them.
+
+\section{What each version brought}
+
+\begin{center}\small\begin{tabular}{@{}llL{.6}@{}}
+\toprule
+\textbf{Version} & \textbf{Year} & \textbf{What it brought} \\\midrule
+First HTML & 1990 & Headings, paragraphs, lists, links \\
+HTML+ & 1993 & A discussion draft: tables, figures, forms \\
+HTML 2.0 & 1995 & The first real standard: images, forms, and the rest of common practice of 1994 \\
+HTML 3.0 & 1995 & A draft that expired: math, figures, style classes \\
+\textbf{HTML 3.2} & \textbf{1997} & Tables, applets, colors, fonts, text flow, sub- and superscripts \\
+HTML 4.0 & 1997 & Style sheets, scripting, frames, better access for disabled users \\
+XHTML 1.0 & 2000 & The same tags under XML’s stricter rules \\
+HTML5 & 2014 & Video, audio, drawing, page parts such as \code{ARTICLE} and \code{NAV}, and exact rules for reading broken pages \\
+Living Standard & today & No versions. Changed as needed by the WHATWG, with W3C’s agreement since 2019 \\
+\bottomrule
+\end{tabular}\end{center}
+
+XHTML was meant to replace HTML and did not. At the end of 2026 W3Techs found it on 2.7\% of the
+sites it surveys. The story is in chapters \hyperref[ch:web2]{6} and \hyperref[ch:trust]{8}.
+
+\section{The smallest page}
+
+This is a complete page today:
+\begin{Verbatim}
+<!DOCTYPE html>
+<title>Hello</title>
+<p>Hello, <a href="https://example.com/">world</a>.
+\end{Verbatim}
+
+A browser from 1993 could show the text. Following the link is another matter: it has never heard of
+\code{https}.
+
+\section{What is in HTML 3.2}
+
+This book was first a set of pages, written in the version of January 1997. It is small enough to
+print in one table:
+
+\begin{center}\small\begin{tabular}{@{}lL{.72}@{}}
+\toprule
+\textbf{Document} & \code{HTML HEAD TITLE ISINDEX BASE META LINK SCRIPT STYLE BODY} \\
+\textbf{Blocks} & \code{H1 H2 H3 H4 H5 H6 P DIV CENTER ADDRESS BLOCKQUOTE PRE HR XMP LISTING PLAINTEXT} \\
+\textbf{Lists} & \code{UL OL DL DIR MENU LI DT DD} \\
+\textbf{Tables} & \code{TABLE CAPTION TR TH TD} \\
+\textbf{Forms} & \code{FORM INPUT SELECT OPTION TEXTAREA} \\
+\textbf{Type styles} & \code{TT I B U STRIKE BIG SMALL SUB SUP} \\
+\textbf{Meaning} & \code{EM STRONG DFN CODE SAMP KBD VAR CITE} \\
+\textbf{In the line} & \code{A IMG APPLET PARAM FONT BASEFONT BR MAP AREA} \\
+\bottomrule
+\end{tabular}\end{center}
+
+Things that many people remember as part of it but which are not: frames, \code{BLINK}, \code{FONT
+FACE}, and background colors on table cells.
+
+\section{The sixteen colors}
+
+HTML 3.2 names sixteen colors, taken from the standard Windows VGA palette.
+
+\begin{center}\small\begin{tabular}{@{}llll@{}}
+\toprule
+\swatch{black}{\textbf{black}} & \swatch{green}{\textbf{green}} & \swatch{silver}{\textbf{silver}} & \swatch{lime}{\textbf{lime}} \\
+\swatch{gray}{\textbf{gray}} & \swatch{olive}{\textbf{olive}} & \swatch{white}{\textbf{white}} & \swatch{yellow}{\textbf{yellow}} \\
+\swatch{maroon}{\textbf{maroon}} & \swatch{navy}{\textbf{navy}} & \swatch{red}{\textbf{red}} & \swatch{blue}{\textbf{blue}} \\
+\swatch{purple}{\textbf{purple}} & \swatch{teal}{\textbf{teal}} & \swatch{fuchsia}{\textbf{fuchsia}} & \swatch{aqua}{\textbf{aqua}} \\
+\bottomrule
+\end{tabular}\end{center}
+
+{}

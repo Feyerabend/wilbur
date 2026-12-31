@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Todo</title>
+</head>
+<body>
+<noscript>You need to enable JavaScript to run this app.</noscript>
+<div id="root"></div>
+<script>
+// An invented page, made for A History of the Web. All of its content is in this program.
+var S = document.createElement('style');
+S.textContent = 'body{margin:0;background:#eef1f6;font:16px -apple-system,Helvetica,sans-serif;color:#223}' +
+ 'header{background:#3b5bdb;color:#fff;padding:16px 24px;font-size:22px;font-weight:600}' +
+ '.card{background:#fff;margin:14px 24px;padding:16px;border-radius:10px;box-shadow:0 1px 4px #0003;cursor:pointer}' +
+ '.done{color:#99a;text-decoration:line-through}.dot{display:inline-block;width:14px;height:14px;border:2px solid #3b5bdb;border-radius:9px;margin-right:12px;vertical-align:-3px}.done .dot{background:#3b5bdb}';
+document.head.appendChild(S);
+var items = [['Buy milk', true], ['Call the plumber', false], ['Write a home page', false], ['Back up the photos', false]];
+function el(t, c, x) { var e = document.createElement(t); e.className = c; e.textContent = x; return e; }
+function draw() {
+  var r = document.getElementById('root'); r.textContent = '';
+  r.appendChild(el('header', '', 'My day'));
+  items.forEach(function (i) {
+    var c = el('div', 'card' + (i[1] ? ' done' : ''), i[0]);
+    c.insertBefore(el('span', 'dot', ''), c.firstChild);
+    c.onclick = function () { i[1] = !i[1]; draw(); };
+    r.appendChild(c);
+  });
+}
+draw();
+</script>
+</body></html>

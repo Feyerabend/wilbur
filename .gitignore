@@ -1,0 +1,11 @@
+# built by make
+/wilbur
+/wilbur-debug
+/wjavac
+/wjavac-debug
+/Wilbur.app/
+*.dSYM/
+/java/new.bin
+__pycache__/
+
+.DS_Store

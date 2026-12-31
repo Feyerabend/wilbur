@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD><TITLE>HTML: how the language grew</TITLE></HEAD>
+<BODY BGCOLOR="#FFFFF0" TEXT="#000000" LINK="#0000CC" VLINK="#663399" ALINK="#FF0000">
+<CENTER><A HREF="index.html">Contents</A> |
+<A HREF="dates.html">Dates</A> |
+<B>HTML</B> |
+<A HREF="http.html">HTTP</A> |
+<A HREF="sources.html">Sources</A></CENTER>
+<HR>
+<H1>HTML</H1>
+<H2>Borrowed from SGML</H2>
+<P>HTML looks the way it does because of SGML, a standard for marking up
+documents by what their parts <EM>are</EM>. Headings <TT>H1</TT> to
+<TT>H6</TT>, the paragraph <TT>P</TT> and the lists <TT>OL</TT>, <TT>UL</TT>
+and <TT>LI</TT> all came from SGML practice. The part Berners-Lee added was
+the anchor, and with it the address:
+<PRE>
+    &lt;A HREF="http://info.cern.ch/"&gt;a link&lt;/A&gt;
+</PRE>
+<P>From SGML also comes a habit that puzzles later readers: many end tags may
+be left out. A paragraph ends when the next one starts, because a paragraph
+cannot contain a paragraph. The rules are written in a <I>document type
+definition</I>, or DTD. Browsers rarely read it. They were written to show
+<EM>something</EM> for any input, and authors came to depend on that.
+
+<H2>Structure against looks</H2>
+<P>A heading says what a line is and leaves its looks to the browser.
+<TT>&lt;FONT SIZE=5&gt;</TT> says how it looks and leaves its meaning to
+nobody. Authors wanted control over looks, Netscape gave it to them, and HTML
+3.2 wrote it down. Style sheets were the way out, but in January 1997 they
+were a month old and hardly any browser had them. So 3.2 reserves the
+<TT>STYLE</TT> and <TT>SCRIPT</TT> tags and asks browsers to hide what is in
+them.
+
+<H2>What each version brought</H2>
+<TABLE BORDER=1 CELLPADDING=4>
+<TR><TH ALIGN=left>Version<TH ALIGN=left>Year<TH ALIGN=left>What it brought
+<TR VALIGN=top><TD NOWRAP>First HTML<TD NOWRAP>1990<TD>Headings, paragraphs, lists, links
+<TR VALIGN=top><TD NOWRAP>HTML+<TD NOWRAP>1993<TD>A discussion draft: tables, figures, forms
+<TR VALIGN=top><TD NOWRAP>HTML 2.0<TD NOWRAP>1995<TD>The first real standard: images, forms, and the rest of common practice of 1994
+<TR VALIGN=top><TD NOWRAP>HTML 3.0<TD NOWRAP>1995<TD>A draft that expired: math, figures, style classes
+<TR VALIGN=top><TD NOWRAP><B>HTML 3.2</B><TD NOWRAP><B>1997</B><TD>Tables, applets, colors, fonts, text flow, sub- and superscripts
+<TR VALIGN=top><TD NOWRAP>HTML 4.0<TD NOWRAP>1997<TD>Style sheets, scripting, frames, better access for disabled users
+<TR VALIGN=top><TD NOWRAP>XHTML 1.0<TD NOWRAP>2000<TD>The same tags under XML's stricter rules
+<TR VALIGN=top><TD NOWRAP>HTML5<TD NOWRAP>2014<TD>Video, audio, drawing, page parts such as <TT>ARTICLE</TT> and <TT>NAV</TT>, and exact rules for reading broken pages
+<TR VALIGN=top><TD NOWRAP>Living Standard<TD NOWRAP>today<TD>No versions. Changed as needed by the WHATWG, with W3C's agreement since 2019
+</TABLE>
+<P>XHTML was meant to replace HTML and did not. At the end of 2026 W3Techs
+found it on 2.7% of the sites it surveys. The story is in chapters
+<A HREF="web2.html">6</A> and <A HREF="trust.html">8</A>.
+
+<H2>The smallest page</H2>
+<P>This is a complete page today:
+<PRE>
+    &lt;!DOCTYPE html&gt;
+    &lt;title&gt;Hello&lt;/title&gt;
+    &lt;p&gt;Hello, &lt;a href="https://example.com/"&gt;world&lt;/a&gt;.
+</PRE>
+<P>A browser from 1993 could show the text. Following the link is another matter:
+it has never heard of <TT>https</TT>.
+
+<H2>What is in HTML 3.2</H2>
+<P>The pages of this history are written in the version of January 1997. It is small
+enough to print in one table:
+<TABLE BORDER=1 CELLPADDING=4>
+<TR VALIGN=top><TH ALIGN=left>Document<TD><TT>HTML HEAD TITLE ISINDEX BASE META LINK SCRIPT STYLE BODY</TT>
+<TR VALIGN=top><TH ALIGN=left>Blocks<TD><TT>H1 H2 H3 H4 H5 H6 P DIV CENTER ADDRESS BLOCKQUOTE PRE HR XMP LISTING PLAINTEXT</TT>
+<TR VALIGN=top><TH ALIGN=left>Lists<TD><TT>UL OL DL DIR MENU LI DT DD</TT>
+<TR VALIGN=top><TH ALIGN=left>Tables<TD><TT>TABLE CAPTION TR TH TD</TT>
+<TR VALIGN=top><TH ALIGN=left>Forms<TD><TT>FORM INPUT SELECT OPTION TEXTAREA</TT>
+<TR VALIGN=top><TH ALIGN=left>Type styles<TD><TT>TT I B U STRIKE BIG SMALL SUB SUP</TT>
+<TR VALIGN=top><TH ALIGN=left>Meaning<TD><TT>EM STRONG DFN CODE SAMP KBD VAR CITE</TT>
+<TR VALIGN=top><TH ALIGN=left>In the line<TD><TT>A IMG APPLET PARAM FONT BASEFONT BR MAP AREA</TT>
+</TABLE>
+<P>Things that many people remember as part of it but which are not:
+frames, <TT>BLINK</TT>, <TT>FONT FACE</TT>, and background colors on table
+cells.
+
+<H2>The sixteen colors</H2>
+<P>HTML 3.2 names sixteen colors, taken from the standard Windows VGA palette.
+<TABLE CELLPADDING=4>
+<TR><TD><FONT COLOR="black"><B>black</B></FONT><TD><FONT COLOR="green"><B>green</B></FONT><TD><FONT COLOR="silver"><B>silver</B></FONT><TD><FONT COLOR="lime"><B>lime</B></FONT>
+<TR><TD><FONT COLOR="gray"><B>gray</B></FONT><TD><FONT COLOR="olive"><B>olive</B></FONT><TD><FONT COLOR="white"><B>white</B></FONT><TD><FONT COLOR="yellow"><B>yellow</B></FONT>
+<TR><TD><FONT COLOR="maroon"><B>maroon</B></FONT><TD><FONT COLOR="navy"><B>navy</B></FONT><TD><FONT COLOR="red"><B>red</B></FONT><TD><FONT COLOR="blue"><B>blue</B></FONT>
+<TR><TD><FONT COLOR="purple"><B>purple</B></FONT><TD><FONT COLOR="teal"><B>teal</B></FONT><TD><FONT COLOR="fuchsia"><B>fuchsia</B></FONT><TD><FONT COLOR="aqua"><B>aqua</B></FONT>
+</TABLE>
+<P><SMALL>White is in there. Select the table to see it.</SMALL>
+<HR>
+<ADDRESS>A History of the Web. Written in HTML 3.2.</ADDRESS>
+</BODY>
+</HTML>

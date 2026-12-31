@@ -1,0 +1,67 @@
+<HTML>
+<HEAD><TITLE>Fun with JavaScript!!</TITLE>
+<SCRIPT LANGUAGE="JavaScript">
+<!-- hide this from old browsers
+
+// A message that rolls along the bottom of the window
+var message = "Welcome to my JavaScript page!     All of this runs in YOUR browser, not on the server.     ";
+var place = 0;
+function roll() {
+    window.status = message.substring(place, message.length) + message.substring(0, place);
+    place = (place + 1) % message.length;
+    setTimeout("roll()", 120);
+}
+
+// How long does a picture take?
+function reckon(form) {
+    var size = parseFloat(form.size.value);
+    if (!(size > 0)) {
+        alert("Please type the size as a number.");
+        form.size.focus();
+        return;
+    }
+    var speed = form.modem.options[form.modem.selectedIndex].text;
+    var seconds = Math.round(size * 1024 * 8 / parseFloat(speed));
+    if (seconds < 60) form.answer.value = seconds + " seconds";
+    else form.answer.value = Math.floor(seconds / 60) + " min " + seconds % 60 + " s";
+}
+
+function greet(form) {
+    if (form.who.value == "") alert("You forgot to type your name!");
+    else alert("Hello, " + form.who.value + "! Nice to meet you.");
+}
+// done hiding -->
+</SCRIPT>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LINK="#0000FF" VLINK="#800080" onLoad="roll()">
+<CENTER>
+<H1><FONT COLOR="#CC0000">Fun with JavaScript!!</FONT></H1>
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var now = new Date();
+var hour = now.getHours();
+document.write("<B>Good " + (hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening") + "!</B> ");
+document.write("Your computer says it is " + hour + ":" + (now.getMinutes() < 10 ? "0" : "") + now.getMinutes() + ".");
+// -->
+</SCRIPT>
+<HR WIDTH="80%">
+<FORM>
+<TABLE BORDER=4 CELLPADDING=6 BGCOLOR="#FFFFCC">
+<TR><TH COLSPAN=2>How long will it take to load?
+<TR><TD ALIGN=right>Size in kilobytes<TD><INPUT TYPE=text NAME="size" VALUE="60" SIZE=8>
+<TR><TD ALIGN=right>Modem, bits per second<TD><SELECT NAME="modem"><OPTION>9600<OPTION>14400<OPTION SELECTED>28800<OPTION>33600</SELECT>
+<TR><TD ALIGN=right><INPUT TYPE=button VALUE="Reckon" onClick="reckon(this.form)"><TD><INPUT TYPE=text NAME="answer" SIZE=14>
+</TABLE>
+</FORM>
+<FORM>
+Your name: <INPUT TYPE=text NAME="who" SIZE=16>
+<INPUT TYPE=button VALUE="Say hello" onClick="greet(this.form)">
+</FORM>
+<P>Point at the planet:<BR>
+<A HREF="1996-js.html" onMouseOver="document.world.src='planet2.png'" onMouseOut="document.world.src='planet.png'"><IMG SRC="planet.png" NAME="world" ALT="[Planet]" WIDTH=80 HEIGHT=80 BORDER=0></A>
+<BR><FONT SIZE=2>(Changing pictures needs Netscape 3.0)</FONT>
+<HR WIDTH="80%">
+<FONT SIZE=2>Use <B>View Source</B> to see how it is done. Take what you like!</FONT>
+</CENTER>
+</BODY>
+</HTML>

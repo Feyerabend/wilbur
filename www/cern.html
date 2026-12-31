@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD><TITLE>A proposal at CERN (1989 to 1991)</TITLE></HEAD>
+<BODY BGCOLOR="#FFFFF0" TEXT="#000000" LINK="#0000CC" VLINK="#663399" ALINK="#FF0000">
+<CENTER><A HREF="index.html">Contents</A> |
+<A HREF="dates.html">Dates</A> |
+<A HREF="html.html">HTML</A> |
+<A HREF="http.html">HTTP</A> |
+<A HREF="sources.html">Sources</A></CENTER>
+<HR>
+<H1>2. A proposal at CERN</H1>
+<P><I>1989 to 1991</I>
+<P>CERN, the physics laboratory near Geneva, had thousands of people, dozens of
+kinds of computer, and a steady stream of visitors who left after a year or
+two and took what they knew with them. Finding out how something
+worked often meant finding the person who had built it.
+<P>Tim Berners-Lee had met the problem before. As a consultant there in 1980 he
+wrote <I>Enquire-Within-Upon-Everything</I>, a notebook program whose pages
+were joined by links. In March 1989, back at CERN, he wrote <CITE>Information
+Management: A Proposal</CITE>. It asked for a web of notes that could cover all
+those incompatible machines, with nobody in charge of the whole. It
+went round again in May 1990, and that September his manager, Mike Sendall,
+let him buy a NeXT computer and try.
+
+<H2>Three small inventions</H2>
+<P>He started in October 1990 and by Christmas it could be shown. It
+came down to three things:
+<UL>
+<LI>an <B>address</B> for every page, now called a URL;
+<LI>a <B>protocol</B> for asking for one, <A HREF="http.html">HTTP</A>;
+<LI>a <B>language</B> for writing one, <A HREF="html.html">HTML</A>.
+</UL>
+<P>The program was called <I>WorldWideWeb</I>. You could read a page and
+change it in the same window, a thing most later browsers left out. Robert
+Cailliau, who knew HyperCard, joined to rewrite the proposal and to find people
+and money.
+
+<H2>Links that can break</H2>
+<P>The important decision was something left out. In Nelson's system both ends
+of a link knew about each other. On the Web only one does:
+<PRE>
+    Xanadu     page A  &lt;-------&gt;  page B      both ends keep a record
+
+    The Web    page A   -------&gt;  page B      B is never told
+</PRE>
+<P>So anyone could link to anything without asking, and no central list was
+needed. The price was that a page can vanish and leave links pointing at
+nothing. The Web has paid that price ever since, and could hardly
+have grown without it.
+
+<H2>A page for any terminal</H2>
+<P>Few people had a NeXT. In November 1990 Nicola Pellow, a student, began
+a second browser that printed plain lines and ran on almost anything. You typed the
+number of the link you wanted:
+<TABLE BORDER=2 CELLPADDING=8 ALIGN=center><TR><TD><PRE>
+                                    Laboratory information
+                 LABORATORY INFORMATION
+
+ Help[1]        How to use this system
+ Phone book[2]  People and rooms
+ Seminars[3]    This week
+
+1-3, Up, Quit, or Help: _
+</PRE></TABLE>
+<P>The same page in a window:
+<CENTER><TABLE CELLPADDING=4>
+<TR><TD ALIGN=center><A HREF="then/1991.html"><IMG SRC="then/1991.png" ALT="[Picture of the page]" WIDTH=560 HEIGHT=627 BORDER=1></A>
+<TR><TD ALIGN=center><SMALL>A page of the kind CERN served in 1991. Headings, lists and links are all there is. (Made for this history.)</SMALL>
+</TABLE></CENTER>
+<P>The Web opened to everyone on CERN's central machines on 17 May 1991, and
+in August Berners-Lee announced it on Usenet, the Internet's discussion boards.
+In December Paul Kunz set up a server at the Stanford Linear Accelerator
+Center, the first outside Europe.
+<HR>
+<TABLE WIDTH="100%"><TR><TD><A HREF="before.html">Back: Before the Web</A><TD ALIGN=right><A HREF="mosaic.html">Next: Mosaic</A></TABLE>
+<HR>
+<ADDRESS>A History of the Web. Written in HTML 3.2.</ADDRESS>
+</BODY>
+</HTML>

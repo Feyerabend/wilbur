@@ -1,0 +1,15 @@
+num=0.3333333333333333 1e+21 123456789012 0.30000000000000004 1e-7 0 2 -1 1.5 Infinity NaN 31
+bits=1 7 6 -6 -2147483648 15 -5 1
+mix=123 20 33 2 false true false true
+logic=a b true 2 numberstringfunctionundefined
+fact=2432902008176640000 1.5511210043330986e+25
+str=40qquickTHE QUICK BROWN FOXthe quick brown fox-1quick
+esc=a%20b%26c/%E5A b
+parse=12 255 NaN 3.14 5
+math=12 3-2-22 1.4142135623730951 1024 3.141592653589793
+arr=7 5-1-4-11---z 1,2,3 3,2,1
+sort=1,9,10,100 1,10,100,9 3
+obj=Rex!RexnameRexage3undefined
+flow=01245653
+args=4 14
+date=96 0 23 2 102030 853200000000

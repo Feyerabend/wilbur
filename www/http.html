@@ -1,0 +1,75 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD><TITLE>HTTP: moving the page</TITLE></HEAD>
+<BODY BGCOLOR="#FFFFF0" TEXT="#000000" LINK="#0000CC" VLINK="#663399" ALINK="#FF0000">
+<CENTER><A HREF="index.html">Contents</A> |
+<A HREF="dates.html">Dates</A> |
+<A HREF="html.html">HTML</A> |
+<B>HTTP</B> |
+<A HREF="sources.html">Sources</A></CENTER>
+<HR>
+<H1>HTTP</H1>
+<P>Three inventions make the Web: a language for pages (HTML), an address for
+every page (the URL), and a way to ask for one (HTTP).
+
+<H2>Version 0.9, 1991</H2>
+<P>The first protocol fits in a paragraph. The client opens a connection, on
+port 80 unless told otherwise, and sends one line:
+<PRE>
+    GET /hypertext/WWW/TheProject.html
+</PRE>
+<P>The server sends back the page and closes the connection. That is all.
+There is no status code, so an error is just another page, written for a
+person. There is no statement of what is being sent, because it is always
+HTML, or plain text after a <TT>PLAINTEXT</TT> tag.
+
+<H2>Version 1.0, 1996</H2>
+<P>Images, forms and other kinds of file needed more. The answer borrowed the
+headers of electronic mail:
+<PRE>
+    GET /index.html HTTP/1.0
+    User-Agent: Mosaic/2.4
+    Accept: text/html, image/gif
+
+    HTTP/1.0 200 OK
+    Content-Type: text/html
+    Content-Length: 1997
+
+    &lt;TITLE&gt;...
+</PRE>
+<P>Now a reply says whether it worked and what it carries. Browsers and
+servers had been doing this for years when RFC 1945 described it in May 1996,
+as information and not as a standard.
+
+<H2>What forms send</H2>
+<P>A form is sent in one of three ways. HTML 3.2 has them all:
+<TABLE BORDER=1 CELLPADDING=4>
+<TR><TH ALIGN=left>Form<TH ALIGN=left>Where the answers go
+<TR VALIGN=top><TD><TT>METHOD=GET</TT><TD>In the address, after a question mark: <TT>?name=Tim&amp;year=1989</TT>
+<TR VALIGN=top><TD><TT>METHOD=POST</TT><TD>In the body of the request, written the same way
+<TR VALIGN=top><TD><TT>POST</TT> with <TT>ENCTYPE= "multipart/form-data"</TT><TD>In the body, each answer as a separate part, so that files can be sent too (RFC 1867)
+</TABLE>
+
+<H2>Version 1.1, 1997</H2>
+<P>HTTP/1.0 opened a new connection for every picture. Version 1.1 keeps one
+open and uses it again. It also makes the browser name the site it wants, in a
+<TT>Host</TT> line, so that one machine can serve thousands of sites. It lasted:
+for eighteen years there was nothing newer.
+
+<H2>HTTPS</H2>
+<P>The same protocol inside an encrypted connection. Netscape's SSL was the
+first form of it, and its successor is called TLS. RFC 2818 described HTTP over
+TLS in May 2000. TLS 1.3, the current version, dates from August 2018.
+
+<H2>Versions 2 and 3</H2>
+<TABLE BORDER=1 CELLPADDING=4>
+<TR><TH ALIGN=left>Version<TH ALIGN=left>Year<TH ALIGN=left>What changed
+<TR VALIGN=top><TD NOWRAP>HTTP/2<TD>2015<TD>Many requests at once over one connection, in a compact binary form. Based on Google's SPDY
+<TR VALIGN=top><TD NOWRAP>HTTP/3<TD>2022<TD>The same over QUIC in place of TCP. A lost packet delays only the item it belongs to, and encryption is built in
+</TABLE>
+<P>You can no longer read these on the wire as plain text. What they mean is
+unchanged: <TT>GET</TT>, an address, a status, some headers, a page.
+<HR>
+<ADDRESS>A History of the Web. Written in HTML 3.2.</ADDRESS>
+</BODY>
+</HTML>

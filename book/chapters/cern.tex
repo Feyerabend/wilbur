@@ -1,0 +1,69 @@
+% Made from www/cern.html by chapters.py: change the page, not this file.
+\chapter{A proposal at CERN}\label{ch:cern}
+\years{1989 to 1991}
+
+CERN, the physics laboratory near Geneva, had thousands of people, dozens of kinds of computer, and
+a steady stream of visitors who left after a year or two and took what they knew with them. Finding
+out how something worked often meant finding the person who had built it.
+
+Tim Berners-Lee had met the problem before. As a consultant there in 1980 he wrote
+\emph{Enquire-Within-Upon-Everything}, a notebook program whose pages were joined by links. In March
+1989, back at CERN, he wrote \emph{Information Management: A Proposal}. It asked for a web of notes
+that could cover all those incompatible machines, with nobody in charge of the whole. It went round
+again in May 1990, and that September his manager, Mike Sendall, let him buy a NeXT computer and
+try.
+
+\section{Three small inventions}
+
+He started in October 1990 and by Christmas it could be shown. It came down to three things:
+\begin{itemize}
+
+\item an \textbf{address} for every page, now called a URL;
+\item a \textbf{protocol} for asking for one, \hyperref[ch:http]{HTTP} (appendix~\ref{ch:http});
+\item a \textbf{language} for writing one, \hyperref[ch:html]{HTML} (appendix~\ref{ch:html}).
+\end{itemize}
+
+The program was called \emph{WorldWideWeb}. You could read a page and change it in the same window,
+a thing most later browsers left out. Robert Cailliau, who knew HyperCard, joined to rewrite the
+proposal and to find people and money.
+
+\section{Links that can break}
+
+The important decision was something left out. In Nelson’s system both ends of a link knew about
+each other. On the Web only one does:
+\begin{Verbatim}
+Xanadu     page A  <------->  page B      both ends keep a record
+
+The Web    page A   ------->  page B      B is never told
+\end{Verbatim}
+
+So anyone could link to anything without asking, and no central list was needed. The price was that
+a page can vanish and leave links pointing at nothing. The Web has paid that price ever since, and
+could hardly have grown without it.
+
+\section{A page for any terminal}
+
+Few people had a NeXT. In November 1990 Nicola Pellow, a student, began a second browser that
+printed plain lines and ran on almost anything. You typed the number of the link you wanted:
+\begin{Verbatim}
+                                    Laboratory information
+                 LABORATORY INFORMATION
+
+ Help[1]        How to use this system
+ Phone book[2]  People and rooms
+ Seminars[3]    This week
+
+1-3, Up, Quit, or Help: _
+\end{Verbatim}
+
+The same page in a window:
+
+\begin{figure}[H]\centering
+\shot{then/1991.png}{.6}
+\caption*{A page of the kind CERN served in 1991. Headings, lists and links are all there is. (Made
+for this history.)}
+\end{figure}
+
+The Web opened to everyone on CERN’s central machines on 17~May 1991, and in August Berners-Lee
+announced it on Usenet, the Internet’s discussion boards. In December Paul Kunz set up a server at
+the Stanford Linear Accelerator Center, the first outside Europe.

@@ -1,0 +1,67 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD><TITLE>About the pictures</TITLE></HEAD>
+<BODY BGCOLOR="#FFFFF0" TEXT="#000000" LINK="#0000CC" VLINK="#663399" ALINK="#FF0000">
+<CENTER><A HREF="index.html">Contents</A> |
+<A HREF="dates.html">Dates</A> |
+<A HREF="html.html">HTML</A> |
+<A HREF="http.html">HTTP</A> |
+<A HREF="sources.html">Sources</A></CENTER>
+<HR>
+<H1>About the pictures</H1>
+<P>The pages pictured in the chapters are invented. They were made for this
+history in the style of their years, and no real site looked exactly like them.
+<UL>
+<LI><A HREF="then/1991.html">1991</A>: a laboratory
+<LI><A HREF="then/1993.html">1993</A>: a university department
+<LI><A HREF="then/1996.html">1996</A>: a home page, <A HREF="then/1996-java.html">Java
+applets</A> and <A HREF="then/1996-js.html">JavaScript</A>
+<LI><A HREF="then/1998.html">1998</A>: a directory
+<LI><A HREF="then/2004.html">2004</A>: a Web log with a style sheet
+<LI><A HREF="then/2015.html">2015</A>: a page that is a program
+</UL>
+<P>The windows with gray buttons are <B>Wilbur</B>, a small browser written in C
+for this history. It knows HTML 3.2, the language of January 1997, and it runs
+JavaScript and Java applets as they were about then, but nothing later. It is not a copy of any browser of the time. If you are reading this in
+Wilbur, there is <A HREF="demo.html">a page to try it on</A>. The two pictures marked
+&quot;a browser of today&quot; were made with Apple's WebKit.
+
+<H2>Inside Wilbur</H2>
+<P>It fetches a page, cuts the text into tags and words, builds a tree from them,
+works out where everything goes, and draws it. The parser, the layout, the
+forms and the scroll bars are its own. Network, letters, picture decoding and
+the window come from macOS.
+<P>Tables are the hard part. The width of a column depends on what is in it, and
+the height of what is in it depends on the width. So each cell is measured
+twice first, as narrow as it can go and as wide as it would like, and the columns
+share the space between.
+<P>It does not know style sheets or frames, so most sites of today look bare or
+broken in it.
+<H2>Scripts and applets</H2>
+<P>The JavaScript is the language of Netscape 2, with arrays and changing
+pictures from Netscape 3. What came later is missing, so scripts of today
+stop with an error, shown at the bottom of the window.
+<P>For Java there is a small machine that runs the class files, and a library
+written for it with the most used parts of Java 1.0: threads, strings,
+drawing, buttons and text fields. The applets here, and the library, were
+compiled with <KBD>wjavac</KBD>, a small compiler for the Java of 1996 that
+comes with Wilbur. Asked for something newer, it
+answers with the year it came. Programs taken from old sites may ask for
+parts that are not there.
+<P>Both are kept on a short leash. A program that runs too long or takes too
+much memory is stopped, and an applet can fetch files only from the place it came from.
+The two languages were compared with Java and JavaScript engines of today, but not
+with the browsers of 1996.
+<H2>Keys</H2>
+<TABLE CELLPADDING=2>
+<TR><TD><KBD>Command-L</KBD><TD>Go to the Location field
+<TR><TD><KBD>Command-[</KBD> and <KBD>Command-]</KBD><TD>Back and forward
+<TR><TD><KBD>Command-R</KBD><TD>Reload
+<TR><TD><KBD>Command-U</KBD><TD>View source
+<TR><TD><KBD>Command-+</KBD> and <KBD>Command--</KBD><TD>Larger and smaller text
+<TR><TD><KBD>Tab</KBD><TD>Next form field
+</TABLE>
+<HR>
+<ADDRESS>A History of the Web. Written in HTML 3.2.</ADDRESS>
+</BODY>
+</HTML>

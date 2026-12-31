@@ -1,0 +1,179 @@
+# What the compiler says about one line inside "class A { }"; an empty answer means that it is right.
+int f() { }
+    Return required at end of method.
+int f() { return; }
+    'return' without value from f().
+void f() { return 1; }
+    'return' with value from void f().
+void f() { int x; x++; }
+    Variable x may not have been initialized.
+void f(boolean b) { int x; if (b) x = 1; int y = x; }
+    Variable x may not have been initialized.
+void f() { while (true) ; int y; }
+    Statement not reached.
+void f() { for (;;) { break; } int y; }
+    
+void f() { return; ; int x; }
+    Statement not reached.
+void f() { throw new Exception("a"); }
+    Exception java.lang.Exception must be caught, or it must be declared in the throws clause of this method.
+void f() { try { } catch (java.io.IOException e) { } }
+    Exception java.io.IOException is never thrown in the body of the corresponding try statement.
+void f() { try { } catch (Exception e) { } catch (RuntimeException e) { } }
+    catch not reached.
+void f() { int a = 1.5; }
+    Incompatible type for declaration. Explicit cast needed to convert double to int.
+void f() { byte b = 200; }
+    Incompatible type for declaration. Explicit cast needed to convert int to byte.
+void f() { byte b = 100; byte c = b; b = b + c; }
+    Incompatible type for =. Explicit cast needed to convert int to byte.
+void f() { String s = 1; }
+    Incompatible type for declaration. Can't convert int to java.lang.String.
+void f() { foo(); }
+    No method matching foo() found in class A.
+void f() { foo = 1; }
+    Undefined variable: foo
+void f() { Foo x; }
+    Class Foo not found.
+void f() { "a".foo(); }
+    No method matching foo() found in class java.lang.String.
+void f() { "a".length(1); }
+    Wrong number of arguments in method. length() is wanted.
+void f() { int x; int x; }
+    Variable 'x' is already defined in this method.
+void f() { int x = 1; x.y = 2; }
+    Attempt to reference field y in a int.
+void f() { if (1) ; }
+    Incompatible type for if. Can't convert int to boolean.
+void f() { boolean b = 1 + true; }
+    Incompatible type for +. Can't use it with int and boolean.
+void f() { break; }
+    'break' outside of loop or switch.
+void f() { a: while (true) continue b; }
+    Undefined label: b
+void f() { switch (1) { case 1: case 1: } }
+    Duplicate case label: 1
+void f() { 1 + 2; }
+    Invalid expression statement.
+void f() { 5 = 3; }
+    Invalid left hand side of assignment.
+void f() { Object o = (String) 5; }
+    Invalid cast from int to java.lang.String.
+void f() { Integer i = (Integer) "s"; }
+    Invalid cast from java.lang.String to java.lang.Integer.
+static void f() { g(); } void g() { }
+    Can't make static reference to method g() in class A.
+static void f() { this.f(); }
+    Undefined variable: this
+void f() { Runnable r = new Runnable(); }
+    Interface java.lang.Runnable is abstract. It can't be instantiated.
+void f() { Runnable r = new Runnable() { public void run() { } }; }
+    Anonymous classes came with Java 1.1 (1997). This compiler knows Java 1.0.
+void f() { for (String s : null) ; }
+    The for loop over a collection came with Java 5 (2004). This compiler knows Java 1.0.
+void f() { assert true; }
+    Assertions came with Java 1.4 (2002). This compiler knows Java 1.0.
+void f() { Class c = String.class; }
+    Class literals came with Java 1.1 (1997). This compiler knows Java 1.0.
+void f() { final int x = 1; }
+    Final variables came with Java 1.1 (1997). This compiler knows Java 1.0.
+class In { }
+    Classes inside classes came with Java 1.1 (1997). This compiler knows Java 1.0.
+enum Q { A }
+    Enumerations came with Java 5 (2004). This compiler knows Java 1.0.
+void f() { x = "abc; }
+    String not terminated at end of line.
+void f() { char c = 'ab'; }
+    Invalid character constant.
+void f() { int x = 09; }
+    Invalid octal number.
+void f() { int x = 2147483648; }
+    Numeric overflow.
+void f() { /* never }
+    Comment not terminated at end of input.
+void f() { foo( }
+    Invalid expression.
+void f() { int x = 1 }
+    ';' expected.
+void f() { @ }
+    Annotations came with Java 5 (2004). This compiler knows Java 1.0.
+void f() { #; }
+    Invalid character in input.
+void f() { String s = """a"""; }
+    Text blocks came with Java 15 (2020). This compiler knows Java 1.0.
+java.util.Vector<String> v;
+    Generic types came with Java 5 (2004). This compiler knows Java 1.0.
+void f(int... a) { }
+    A variable number of arguments came with Java 5 (2004). This compiler knows Java 1.0.
+final int x = 1; void f() { x = 2; }
+    Can't assign a value to final variable x.
+int x; int x;
+    Duplicate variable declaration: x was defined already.
+void f() { } void f() { }
+    Duplicate method declaration: f()
+public String toString() { return 1; }
+    Incompatible type for return. Can't convert int to java.lang.String.
+String toString() { return ""; }
+    Methods can't be overridden to be more private. Method toString() is public in class java.lang.Object.
+public int hashCode() { return 1L; }
+    Incompatible type for return. Explicit cast needed to convert long to int.
+void hashCode() { }
+    Method redefined with different return type: void hashCode() was int in class java.lang.Object.
+abstract void f();
+    class A must be declared abstract. It has the abstract method f().
+void f();
+    Method body required.
+void g() { new java.io.FileInputStream("x"); }
+    Class java.io.FileInputStream not found.
+int a = b + 1; int b = 2;
+    Can't make forward reference to b in class A.
+int a = 1 / 0;
+    
+void f() { int[] a = {1, "b"}; }
+    Incompatible type for array initializer. Can't convert java.lang.String to int.
+void f() { int a = {1}; }
+    Can't use an array initializer for int.
+void f() { int[] a = new int[]; }
+    Array dimension missing.
+void f() { long l = 1; int[] a = new int[l]; }
+    Incompatible type for array dimension. Explicit cast needed to convert long to int.
+void f() { Object o = null; synchronized (1) { } }
+    Incompatible type for synchronized. An object is wanted.
+void f() { do { } while (false); int x; do { } while (true); }
+    
+void f() { m(null); } void m(String s) { } void m(Integer s) { }
+    Reference to m(null) is ambiguous. It is defined in m(java.lang.String) and m(java.lang.Integer).
+A() { this(1); } A(int x) { this(); }
+    Recursive constructor invocation: A()
+A(int x) { super(5); }
+    Wrong number of arguments in constructor. Object() is wanted.
+native void f() { }
+    Abstract and native methods can't have a body.
+private public int z;
+    Only one of public, private and protected may be used.
+void f() { try { return; } finally { } int y; }
+    Statement not reached.
+void f() { x: { break x; } int y; if (false) { y = 1; } }
+    
+void f() { while (false) { } }
+    Statement not reached.
+static { return; }
+    'return' outside of a method.
+static { throw new RuntimeException(); }
+    A static block must be able to end.
+void f() { else ; }
+    'else' without 'if'.
+void f() { int i = 1; i.foo(); }
+    Can't invoke a method on a int.
+void f() { null.foo(); }
+    Can't invoke a method on a null.
+void f() { String s = null; s -= 1; }
+    Incompatible type for -=. Can't use it with java.lang.String and int.
+void f() { Math m = new Math(); }
+    No constructor matching Math() is accessible from class A.
+void f() { goto x; }
+    Invalid expression.
+int enumx = 1; void f() { int assertx = enumx; }
+    
+void f() { Object o = new int[0].clone(); }
+    

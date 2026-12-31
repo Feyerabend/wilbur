@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<HTML>
+<HEAD><TITLE>Try it</TITLE></HEAD>
+<BODY BGCOLOR="#FFFFF0" TEXT="#000000" LINK="#0000CC" VLINK="#663399" ALINK="#FF0000">
+<CENTER><A HREF="index.html">Contents</A> |
+<A HREF="dates.html">Dates</A> |
+<A HREF="html.html">HTML</A> |
+<A HREF="http.html">HTTP</A> |
+<A HREF="sources.html">Sources</A></CENTER>
+<HR>
+<H1>Try it</H1>
+<H2><A NAME="form">A form</A></H2>
+<P>Press <B>Send</B> and look at the Location field.
+<FORM ACTION="demo.html" METHOD=GET>
+<TABLE CELLPADDING=3>
+<TR><TD ALIGN=right>Name<TD><INPUT TYPE=text NAME="name" VALUE="Tim" SIZE=24>
+<TR><TD ALIGN=right>Secret<TD><INPUT TYPE=password NAME="secret" SIZE=12 MAXLENGTH=12>
+<TR><TD ALIGN=right>Browser<TD><SELECT NAME="browser"><OPTION>WorldWideWeb<OPTION>Lynx<OPTION SELECTED>Mosaic<OPTION>Arena<OPTION>Netscape</SELECT>
+<TR><TD ALIGN=right>I miss<TD><INPUT TYPE=checkbox NAME="miss" VALUE="hr" CHECKED>rules <INPUT TYPE=checkbox NAME="miss" VALUE="gif">spinning globes <INPUT TYPE=checkbox NAME="miss" VALUE="blink">BLINK
+<TR><TD ALIGN=right>Line<TD><INPUT TYPE=radio NAME="line" VALUE="modem" CHECKED>modem <INPUT TYPE=radio NAME="line" VALUE="isdn">ISDN
+<TR VALIGN=top><TD ALIGN=right>Guest book<TD><TEXTAREA NAME="note" ROWS=3 COLS=36>Nice page!</TEXTAREA>
+<TR><TD><TD><INPUT TYPE=submit VALUE="Send"> <INPUT TYPE=reset VALUE="Clear">
+</TABLE>
+</FORM>
+
+<H2>An image map</H2>
+<P>Each shape leads to a different page. The spaces between them lead nowhere.
+<P><IMG SRC="shapes.png" ALT="Square, circle, triangle" WIDTH=300 HEIGHT=80 BORDER=0 USEMAP="#shapes">
+<MAP NAME="shapes">
+<AREA SHAPE=rect COORDS="10,10,90,70" HREF="dates.html" ALT="Dates">
+<AREA SHAPE=circle COORDS="150,40,30" HREF="html.html" ALT="HTML">
+<AREA SHAPE=poly COORDS="250,10,290,70,210,70" HREF="http.html" ALT="HTTP">
+</MAP>
+
+<H2>Type</H2>
+<P><FONT SIZE=1>one</FONT> <FONT SIZE=2>two</FONT> <FONT SIZE=3>three</FONT>
+<FONT SIZE=4>four</FONT> <FONT SIZE=5>five</FONT> <FONT SIZE=6>six</FONT>
+<FONT SIZE=7>seven</FONT>
+<P><B>Bold</B>, <I>italic</I>, <U>underlined</U>, <STRIKE>struck out</STRIKE>,
+<TT>typewriter</TT>, H<SUB>2</SUB>O and E = mc<SUP>2</SUP>.
+
+<H2>Tables in tables</H2>
+<TABLE BORDER=6 CELLSPACING=4 CELLPADDING=6>
+<CAPTION ALIGN=bottom>Bevels, as they were</CAPTION>
+<TR><TH ROWSPAN=2>Two<BR>rows<TD COLSPAN=2 ALIGN=center>Two columns
+<TR><TD><TABLE BORDER=1><TR><TD>a<TD>b<TR><TD>c<TD>d</TABLE>
+<TD VALIGN=bottom>bottom
+</TABLE>
+<HR>
+<ADDRESS>A History of the Web. Written in HTML 3.2.</ADDRESS>
+</BODY>
+</HTML>
