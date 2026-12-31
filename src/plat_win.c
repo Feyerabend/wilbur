@@ -417,6 +417,12 @@ void pf_run(int width, int height) {
     AdjustWindowRectExForDpi(&r, WS_OVERLAPPEDWINDOW, TRUE, 0, d);
     window = CreateWindow(L"Wilbur", L"Wilbur", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, r.right - r.left, r.bottom - r.top, NULL, bar, c.hInstance, NULL);
     if (!window) { fprintf(stderr, "wilbur: the window could not be opened\n"); exit(1); }
+    MONITORINFO mi = {.cbSize = sizeof mi};                 /* all of it on the screen, clear of the taskbar */
+    if (GetWindowRect(window, &r) && GetMonitorInfo(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), &mi)) {
+        RECT s = mi.rcWork;
+        int w = min(r.right - r.left, s.right - s.left), h = min(r.bottom - r.top, s.bottom - s.top);
+        SetWindowPos(window, NULL, max(s.left, min(r.left, s.right - w)), max(s.top, min(r.top, s.bottom - h)), w, h, SWP_NOZORDER | SWP_NOACTIVATE);
+    }
     ShowWindow(window, SW_SHOWDEFAULT);
     SetTimer(window, 1, 50, NULL);
     HACCEL acc = CreateAcceleratorTable(keys, sizeof keys / sizeof *keys);

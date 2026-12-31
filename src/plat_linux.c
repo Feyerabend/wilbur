@@ -29,7 +29,7 @@ Font *pf_font(float px, int flags) {
     Font *f = calloc(1, sizeof *f);
     f->fd = pango_font_description_new();
     pango_font_description_set_family_static(f->fd, flags & FO_MONO ? "Courier New,Liberation Mono,monospace"
-        : flags & FO_SANS ? "Helvetica,Arial,Liberation Sans,sans-serif" : "Times New Roman,Liberation Serif,serif");
+        : flags & FO_SANS ? "Arial,Liberation Sans,Helvetica,sans-serif" : "Times New Roman,Liberation Serif,serif");
     pango_font_description_set_absolute_size(f->fd, (double)px * PANGO_SCALE);
     if (flags & FO_BOLD) pango_font_description_set_weight(f->fd, PANGO_WEIGHT_BOLD);
     if (flags & FO_ITALIC) pango_font_description_set_style(f->fd, PANGO_STYLE_ITALIC);

@@ -58,7 +58,6 @@ typedef struct {
 Colors doc_colors;
 float text_zoom = 1;
 static Layout *L;
-static Doc *D;
 static int mode, basefont, serial;
 
 static void walk(Flow *, Node *, Style);
@@ -947,7 +946,7 @@ void layout_free(Layout *l) { free(l->it); afree(&l->a); memset(l, 0, sizeof *l)
 
 void layout_doc(Doc *d, float width, Layout *out) {
     layout_free(out);
-    L = out; D = d; mode = NORMAL; basefont = 3; serial++;
+    L = out; mode = NORMAL; basefont = 3; serial++;
     doc_colors = (Colors){0xC0C0C0, 0x000000, 0x0000EE, 0x551A8B, 0xFF0000};
     parse_color(attr(d->body, "bgcolor"), &doc_colors.bg);
     parse_color(attr(d->body, "text"), &doc_colors.text);
