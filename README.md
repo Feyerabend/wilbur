@@ -1,7 +1,7 @@
 # A History of the Web
 
 The story of the World Wide Web from 1945 to today, in nine chapters with dates and sources.
-Open `www/index.html` in any browser.
+Read it at <https://feyerabend.github.io/wilbur/>, or open `www/index.html` in any browser.
 
 <img src="www/then/1996-java.png" width="600" alt="Wilbur showing an invented page of 1996 with three Java applets: a waving headline, a clock and a drawing board">
 
