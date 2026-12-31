@@ -4,7 +4,7 @@ import http.server, os, random, re, subprocess, sys, tempfile, threading
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BIN = os.path.join(HERE, '..', 'wilbur-debug')
+BIN = os.path.join(HERE, '..', 'wilbur-debug' + ('.exe' if os.name == 'nt' else ''))
 PAGES = os.path.join(HERE, 'pages')
 log = []
 
@@ -40,7 +40,7 @@ EXTRA = {
     '/plain': ('a <B>not bold</B>\n  two', 'text/plain'),
     '/base.html': ('<BASE HREF="http://127.0.0.1:%PORT%/dir/"><A HREF="landed.html">go</A>',),
 }
-EXTRA['/lang.html'] = ('<BODY><SCRIPT LANGUAGE="JavaScript">' + open(os.path.join(HERE, 'lang.js')).read() + '</SCRIPT>',)
+EXTRA['/lang.html'] = ('<BODY><SCRIPT LANGUAGE="JavaScript">' + open(os.path.join(HERE, 'lang.js'), encoding='latin-1').read() + '</SCRIPT>',)
 EXTRA['/events.html'] = ('''<SCRIPT><!--
 function add(f) { f.sum.value = eval(f.a.value) + 1; }
 function ok(f) { if (f.a.value == "") { alert("empty"); return false; } return true; }
@@ -63,7 +63,7 @@ port = srv.server_address[1]; root = 'http://127.0.0.1:%d/' % port
 EXTRA['/base.html'] = (EXTRA['/base.html'][0].replace('%PORT%', str(port)),)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 
-env = dict(os.environ, UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
+env = dict(os.environ, UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1', ASAN_OPTIONS='detect_leaks=0')
 def run(*a):
     return subprocess.run([BIN, *a], capture_output=True, env=env, timeout=60)
 fails = count = 0

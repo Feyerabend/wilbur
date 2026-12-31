@@ -8,8 +8,7 @@
 #include <string.h>
 
 /* the library that Wilbur has inside, packed by gen.c */
-__asm__(".section __TEXT,__const\n .globl _javalib, _javalib_end\n"
-        "_javalib: .incbin \"src/javalib.bin\"\n_javalib_end: .byte 0\n .text\n");
+INCBIN("javalib", "src/javalib.bin");
 extern const uint8_t javalib[], javalib_end[];
 
 Class *worklist, *c_object, *c_string;

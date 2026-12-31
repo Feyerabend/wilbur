@@ -1,10 +1,7 @@
 /* Wilbur - an HTML 3.2 browser in C. Shared declarations. */
 #ifndef WILBUR_H
 #define WILBUR_H
-#include <stddef.h>
-#include <stdint.h>
-#include <stdlib.h>
-#include <string.h>
+#include "port.h"
 
 /* ---------- document tree (dom.c, parse.c) ---------- */
 
@@ -149,7 +146,7 @@ enum { K_LEFT = 1, K_RIGHT, K_UP, K_DOWN, K_HOME, K_END, K_PGUP, K_PGDN, K_BACK,
        K_RETURN, K_TAB, K_ESC, K_SELALL };
 void edit_key(Edit *, int key, int shift);
 
-/* ---------- platform (plat_mac.c) ---------- */
+/* ---------- platform (plat_mac.c, plat_linux.c, plat_win.c) ---------- */
 typedef struct Font Font;
 typedef struct Image Image;
 enum { FO_BOLD = 1, FO_ITALIC = 2, FO_MONO = 4, FO_SANS = 8 };
@@ -213,6 +210,10 @@ typedef struct Reply {
     char *type; char *data; size_t len;
     long status; char *err;
 } Reply;
+#ifdef _WIN32                        /* plat_win.c; elsewhere libcurl does this */
+void  pf_http(Reply *, const char *url, const char *post, size_t n, const char *ctype,
+              size_t (*put)(char *, size_t, size_t, void *), void *ud);
+#endif
 typedef void (*ReplyFn)(Reply *, void *ud);         /* callee owns the reply */
 void  net_init(int sync);
 void  net_get(const char *url, const char *post, size_t postlen, const char *ctype,
@@ -222,6 +223,8 @@ char *url_resolve(const char *base, const char *ref);
 char *url_from_input(const char *typed);
 int   url_scheme_is(const char *url, const char *scheme);
 char *url_unescape(const char *s, size_t n);
+
+uint8_t *xbm_decode(const void *, size_t, int *w, int *h);    /* xbm.c */
 
 /* ---------- images (app.c) ---------- */
 struct ImgRes { char *url; int state; Image *im; int mark; ImgRes *next; };

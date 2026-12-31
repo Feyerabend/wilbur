@@ -5,7 +5,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/stat.h>
 
 typedef struct Buf { uint8_t *b; size_t n, cap; } Buf;
 static void b1(Buf *b, int v) {
@@ -533,7 +532,7 @@ uint8_t *generate(Class *c, size_t *len, int with_lines) {
 /* ---- the command line ---- */
 static int save(const char *path, const void *p, size_t n) {
     char *d = strdup(path);
-    for (char *q = strchr(d + 1, '/'); q; q = strchr(q + 1, '/')) { *q = 0; mkdir(d, 0777); *q = '/'; }
+    for (char *q = strchr(d + 1, '/'); q; q = strchr(q + 1, '/')) { *q = 0; make_dir(d); *q = '/'; }
     free(d);
     FILE *f = fopen(path, "wb"); int ok = f && fwrite(p, 1, n, f) == n;
     if (f && fclose(f)) ok = 0;
@@ -541,6 +540,7 @@ static int save(const char *path, const void *p, size_t n) {
     return ok;
 }
 int main(int argc, char **argv) {
+    port_start(argc, argv);
     const char *dir = NULL, *lib = NULL; int i; Buf pack = {0};
     for (i = 1; i < argc && *argv[i] == '-'; i++) {
         if (i + 1 < argc && !strcmp(argv[i], "-d")) dir = argv[++i];

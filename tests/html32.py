@@ -36,7 +36,7 @@ class P(HTMLParser):
 W = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'www')
 for f in sorted(os.listdir(W)) + sorted('then/' + n for n in os.listdir(os.path.join(W, 'then'))):
     if f.endswith('.html'):
-        p = P(); p.f = f; p.st = []; names[f] = set(); p.feed(open(os.path.join(W, f)).read())
+        p = P(); p.f = f; p.st = []; names[f] = set(); p.feed(open(os.path.join(W, f), encoding='utf-8').read())
 for f, v in links:
     path, _, frag = v.partition('#'); path = os.path.normpath(os.path.join(os.path.dirname(f), path)) if path else f
     if not os.path.exists(os.path.join(W, path)) or (frag and frag not in names.get(path, ())): bad.append((f, v, 'broken link'))

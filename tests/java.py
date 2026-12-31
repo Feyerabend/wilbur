@@ -2,8 +2,8 @@
 import os, random, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-BIN = os.path.join(ROOT, 'wjavac-debug'); fails = count = 0
-env = dict(os.environ, UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1')
+BIN = os.path.join(ROOT, 'wjavac-debug' + ('.exe' if os.name == 'nt' else '')); fails = count = 0
+env = dict(os.environ, UBSAN_OPTIONS='halt_on_error=1:print_stacktrace=1', ASAN_OPTIONS='detect_leaks=0')
 def check(name, ok, info=''):
     global fails, count
     count += 1

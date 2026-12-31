@@ -1118,7 +1118,7 @@ N(m_atan2) { UNUSED; double x = tonum(J, arg(a, n, 0)); return num(atan2(x, tonu
 N(m_pow) { UNUSED; double x = tonum(J, arg(a, n, 0)); return num(pow(x, tonum(J, arg(a, n, 1)))); }
 N(m_max) { UNUSED; double x = tonum(J, arg(a, n, 0)), y = tonum(J, arg(a, n, 1)); return num(isnan(x) || isnan(y) ? NAN : x > y ? x : y); }
 N(m_min) { UNUSED; double x = tonum(J, arg(a, n, 0)), y = tonum(J, arg(a, n, 1)); return num(isnan(x) || isnan(y) ? NAN : x < y ? x : y); }
-N(m_random) { UNUSED; return num(arc4random_uniform(1u << 30) / (double)(1u << 30)); }
+N(m_random) { UNUSED; return num((random_bits() >> 2) / (double)(1u << 30)); }
 
 /* Date */
 static const char *const mon = "JanFebMarAprMayJunJulAugSepOctNovDec", *const wday = "SunMonTueWedThuFriSat";
@@ -1190,7 +1190,7 @@ N(d_gmt) { UNUSED; return date_text(J, *self_date(J, self), 1); }
 N(d_locale) { UNUSED; return date_text(J, *self_date(J, self), 2); }
 N(d_time) { UNUSED; return num(*self_date(J, self)); }
 N(d_settime) { *self_date(J, self) = tonum(J, arg(a, n, 0)); return self; }
-N(d_zone) { UNUSED; struct tm t; return split_time(*self_date(J, self), 0, &t) ? num(-(double)t.tm_gmtoff / 60) : num(NAN); }
+N(d_zone) { UNUSED; struct tm t; return split_time(*self_date(J, self), 0, &t) ? num(-(double)zone_at((time_t)floor(*self_date(J, self) / 1000)) / 60) : num(NAN); }
 #define DGET(f, e) N(f) { UNUSED; struct tm t; double ms = *self_date(J, self); return split_time(ms, 0, &t) ? num(e) : num(NAN); }
 DGET(d_date, t.tm_mday) DGET(d_day, t.tm_wday) DGET(d_hours, t.tm_hour) DGET(d_minutes, t.tm_min) DGET(d_month, t.tm_mon) DGET(d_seconds, t.tm_sec) DGET(d_year, t.tm_year) DGET(d_fullyear, t.tm_year + 1900)
 #define DSET(f, field) N(f) { struct tm t; double *ms = self_date(J, self); int v = clampi(J, arg(a, n, 0), -100000000, 100000000); if (split_time(*ms, 0, &t)) { double part = *ms - floor(*ms / 1000) * 1000; t.field; *ms = join_time(&t, part, 0); } return num(*ms); }
@@ -1540,7 +1540,7 @@ char *js_error(Js *J) { return J && *J->err ? J->err : NULL; }
 static int guarded(Js *J, const char *src, int len, Val fn, Node *node, Val *ret, int handler) {
     if (J->live || J->dead) return 0;
     J->live = 1; J->steps = MAX_STEPS; J->depth = 0; J->line = 1;
-    int ok = 0;
+    volatile int ok = 0;                                 /* kept when an error jumps back */
     if (!setjmp(J->jb)) {
         Scope *sc = scope_new(J, J->win, NULL, 0); Val v = UNDEF, self = vobj(J->win);
         if (node && node != J->doc->body) {               /* a handler sees its element, form and document first */

@@ -5,6 +5,8 @@
 /wjavac-debug
 /Wilbur.app/
 *.dSYM/
+/*.exe
+/win.o
 /java/new.bin
 __pycache__/
 

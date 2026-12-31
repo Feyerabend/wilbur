@@ -15,8 +15,7 @@
 #include <stdio.h>
 #include <time.h>
 
-__asm__(".section __TEXT,__const\n .globl _javalib, _javalib_end\n"
-        "_javalib: .incbin \"src/javalib.bin\"\n_javalib_end: .byte 0\n .text\n");
+INCBIN("javalib", "src/javalib.bin");
 extern const uint8_t javalib[], javalib_end[];
 
 enum { HEAP = 64 << 20, SLOTS = 24000, FRAMES = 800, THREADS = 64, CLASSES = 400, BUDGET = 1000000, SLICE = 10000, QUEUE = 64, SIDE = 2000 };
@@ -1207,11 +1206,11 @@ N(date_make) {
 static struct tm when(int64_t ms) { struct tm m = {0}; time_t s = (time_t)(ms / 1000 - (ms % 1000 < 0)); localtime_r(&s, &m); return m; }
 N(date_part) {
     UNUSED; struct tm m = when(a[0].j);
-    int v[8] = {m.tm_sec, m.tm_min, m.tm_hour, m.tm_mday, m.tm_mon, m.tm_year, m.tm_wday, (int)(-m.tm_gmtoff / 60)};
+    int v[8] = {m.tm_sec, m.tm_min, m.tm_hour, m.tm_mday, m.tm_mon, m.tm_year, m.tm_wday, (int)(-zone_at((time_t)(a[0].j / 1000)) / 60)};
     r->i = v[a[2].i & 7];
     return 1;
 }
-N(date_text) { UNUSED; struct tm m = when(a[0].j); char b[64]; size_t n = strftime(b, sizeof b, "%a %b %d %H:%M:%S %Z %Y", &m); return (r->a = str_u8(vm, b, n)) != NULL; }
+N(date_text) { UNUSED; struct tm m = when(a[0].j); char b[160]; size_t n = strftime(b, sizeof b, "%a %b %d %H:%M:%S %Z %Y", &m); return (r->a = str_u8(vm, b, n)) != NULL; }
 
 static Font *font(int size, int flags) { return pf_font((float)(size < 4 ? 4 : size > 200 ? 200 : size), flags & 15); }
 N(fm_width) { UNUSED; if (!a[2].a) return NPE(); if (a[2].a->len > 4000) { r->i = a[2].a->len * 8; return 1; } vm->cost += 50 + a[2].a->len * 20; char *b = str_c(a[2].a); r->i = (int)ceilf(pf_width(font(a[0].i, a[1].i), b, (int)strlen(b))); free(b); return 1; }

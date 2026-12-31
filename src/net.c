@@ -1,13 +1,20 @@
-/* URLs (RFC 1808 style resolution) and fetching via libcurl or the file system. */
+/* URLs (RFC 1808 style resolution) and fetching via libcurl (WinHTTP on Windows) or the file system. */
 #include "wilbur.h"
 #include <ctype.h>
-#include <curl/curl.h>
 #include <dirent.h>
-#include <pthread.h>
 #include <stdio.h>
 #include <strings.h>
 #include <sys/stat.h>
+#ifndef _WIN32
+#include <curl/curl.h>
+#include <pthread.h>
+#endif
 
+#ifdef _WIN32
+#define HOME "USERPROFILE"
+#else
+#define HOME "HOME"
+#endif
 #define MAXBODY (64u << 20)
 
 static char *dupn(const char *s, size_t n) { char *p = malloc(n + 1); memcpy(p, s, n); p[n] = 0; return p; }
@@ -100,10 +107,19 @@ char *url_from_input(const char *t) {
     size_t n = strlen(t);
     while (n && isspace((unsigned char)t[n-1])) n--;
     char *s = dupn(t, n), *out;
+#ifdef _WIN32
+    if (isalpha((unsigned char)*s) && s[1] == ':' && (s[2] == '\\' || s[2] == '/')) {     /* C:\ */
+        for (char *p = s; *p; p++) if (*p == '\\') *p = '/';
+        char *e = escape_path(s);
+        out = malloc(strlen(e) + 9); sprintf(out, "file:///%s", e);
+        free(e); free(s);
+        return out;
+    }
+#endif
     size_t sl = scheme_len(s);
     if (sl && !isdigit((unsigned char)s[sl + 1])) return s;      /* but host:8080 is a host */
     if (*s == '/' || *s == '~') {
-        const char *home = *s == '~' ? getenv("HOME") : "";
+        const char *home = *s == '~' ? getenv(HOME) : "";
         char *e = escape_path(s + (*s == '~'));
         size_t cap = strlen(home ? home : "") + strlen(e) + 8;
         out = malloc(cap);
@@ -122,13 +138,15 @@ typedef struct {
 } Req;
 
 static int sync_mode;
+#ifndef _WIN32
 static CURLSH *share;
 static pthread_mutex_t locks[CURL_LOCK_DATA_LAST];
 static void lock_cb(CURL *h, curl_lock_data d, curl_lock_access a, void *u) { (void)h; (void)a; (void)u; pthread_mutex_lock(&locks[d]); }
 static void unlock_cb(CURL *h, curl_lock_data d, void *u) { (void)h; (void)u; pthread_mutex_unlock(&locks[d]); }
-
+#endif
 void net_init(int sync) {
     sync_mode = sync;
+#ifndef _WIN32
     curl_global_init(CURL_GLOBAL_DEFAULT);
     for (int i = 0; i < CURL_LOCK_DATA_LAST; i++) pthread_mutex_init(&locks[i], NULL);
     share = curl_share_init();
@@ -136,6 +154,7 @@ void net_init(int sync) {
     curl_share_setopt(share, CURLSHOPT_UNLOCKFUNC, unlock_cb);
     curl_share_setopt(share, CURLSHOPT_SHARE, CURL_LOCK_DATA_COOKIE);
     curl_share_setopt(share, CURLSHOPT_SHARE, CURL_LOCK_DATA_DNS);
+#endif
 }
 static void append(Req *q, const char *s, size_t n) {
     Reply *r = q->r;
@@ -165,6 +184,18 @@ static void html_put(Req *q, const char *s) {
     }
 }
 #define PUT(q, s) append(q, s, strlen(s))
+static int is_dir(const char *path, const struct dirent *e) {
+#ifdef _WIN32
+    size_t n = strlen(path) + strlen(e->d_name) + 2; char *p = malloc(n); struct stat st;
+    snprintf(p, n, "%s/%s", path, e->d_name);
+    int d = !stat(p, &st) && S_ISDIR(st.st_mode);
+    free(p);
+    return d;
+#else
+    (void)path;
+    return e->d_type == DT_DIR;
+#endif
+}
 static void list_dir(Req *q, const char *path) {
     DIR *d = opendir(path);
     if (!d) { q->r->err = strdup("The folder could not be opened."); return; }
@@ -174,7 +205,7 @@ static void list_dir(Req *q, const char *path) {
         names = realloc(names, sizeof *names * (n + 1));
         size_t cap = strlen(e->d_name) + 2;
         names[n] = malloc(cap);
-        snprintf(names[n++], cap, "%s%s", e->d_name, e->d_type == DT_DIR ? "/" : "");
+        snprintf(names[n++], cap, "%s%s", e->d_name, is_dir(path, e) ? "/" : "");
     }
     closedir(d);
     if (n) qsort(names, n, sizeof *names, cmp);
@@ -191,7 +222,11 @@ static void list_dir(Req *q, const char *path) {
 static void fetch_file(Req *q) {
     const char *p = q->url + 5;
     if (!strncmp(p, "//", 2)) { p += 2; p += strcspn(p, "/"); }
-    char *path = url_unescape(p, strcspn(p, "?#"));
+    char *full = url_unescape(p, strcspn(p, "?#")), *path = full;
+#ifdef _WIN32
+    while (strchr("/\\", *path) && *path && path[1] && strchr("/\\", path[1])) path++;        /* never another computer */
+    if (path[0] == '/' && isalpha((unsigned char)path[1]) && path[2] == ':') path++;
+#endif
     struct stat st;
     if (stat(path, &st)) q->r->err = strdup("The file does not exist.");
     else if (S_ISDIR(st.st_mode)) {
@@ -212,7 +247,15 @@ static void fetch_file(Req *q) {
         }
     }
     q->r->status = 200;
-    free(path);
+    free(full);
+}
+static void landed(Req *q, const char *s) {             /* the address after redirects */
+    Reply *r = q->r; const char *frag = strchr(q->url, '#');
+    if (r->err || !s) return;                            /* a failed redirect keeps the old address */
+    char *u = malloc(strlen(s) + (frag ? strlen(frag) : 0) + 1);
+    strcpy(u, s);
+    if (frag && !strchr(s, '#')) strcat(u, frag);
+    free(r->url); r->url = u;
 }
 static void work(void *arg) {
     Req *q = arg; Reply *r = q->r;
@@ -220,9 +263,16 @@ static void work(void *arg) {
     if (!url_scheme_is(q->url, "http") && !url_scheme_is(q->url, "https")) {
         r->err = strdup("Wilbur only speaks http, https and file."); goto done;
     }
+    char *u = dupn(q->url, strcspn(q->url, "#"));
+#ifdef _WIN32
+    pf_http(r, u, q->post, q->postlen, q->ctype, on_data, q);
+    if (q->toobig) { free(r->err); r->err = strdup("The document is too large."); }
+    char *s = r->url; r->url = NULL;                     /* where pf_http ended */
+    r->url = strdup(q->url); landed(q, s);
+    free(s); free(u);
+#else
     CURL *c = curl_easy_init();
     char eb[CURL_ERROR_SIZE] = "";
-    char *u = dupn(q->url, strcspn(q->url, "#"));
     struct curl_slist *h = NULL;
     curl_easy_setopt(c, CURLOPT_URL, u);
     curl_easy_setopt(c, CURLOPT_SHARE, share);
@@ -254,14 +304,9 @@ static void work(void *arg) {
     char *s = NULL;
     curl_easy_getinfo(c, CURLINFO_RESPONSE_CODE, &r->status);
     if (curl_easy_getinfo(c, CURLINFO_CONTENT_TYPE, &s) == CURLE_OK && s) r->type = strdup(s);
-    if (!r->err && curl_easy_getinfo(c, CURLINFO_EFFECTIVE_URL, &s) == CURLE_OK && s) {   /* a failed redirect keeps the old address */
-        const char *frag = strchr(q->url, '#');
-        free(r->url);
-        r->url = malloc(strlen(s) + (frag ? strlen(frag) : 0) + 1);
-        strcpy(r->url, s);
-        if (frag && !strchr(s, '#')) strcat(r->url, frag);
-    }
+    if (curl_easy_getinfo(c, CURLINFO_EFFECTIVE_URL, &s) == CURLE_OK) landed(q, s);
     curl_easy_cleanup(c); curl_slist_free_all(h); free(u);
+#endif
 done:
     if (!r->data) r->data = calloc(1, 1);
     if (!r->type) r->type = strdup("");

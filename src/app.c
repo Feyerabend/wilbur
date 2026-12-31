@@ -1334,6 +1334,7 @@ int main(int argc, char **argv) {
             return 2;
         }
     }
+    port_start(0, NULL);
     net_init(headless);
     edit_set(&loc, "", 0);
     if (url) {

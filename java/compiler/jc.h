@@ -8,8 +8,7 @@
  * Inner classes, class literals, new int[] {...}, final variables and later things are
  * recognised only to say when they came.
  */
-#include <stddef.h>
-#include <stdint.h>
+#include "../../src/port.h"
 
 typedef struct Type Type; typedef struct Class Class; typedef struct Node Node;
 typedef struct Var Var; typedef struct Field Field; typedef struct Method Method; typedef struct Unit Unit;

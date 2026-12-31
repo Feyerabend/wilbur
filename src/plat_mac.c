@@ -160,29 +160,13 @@ void pf_unclip(void) { CGContextRestoreGState(cg); }
 /* ---------- images ---------- */
 struct Image { int w, h, n; CGImageRef *fr; double *delay, total; };
 
-/* X bitmaps were an original inline image format, and ImageIO has dropped them. */
-static CGImageRef xbm(const char *s, size_t n) {
-    char *t = malloc(n + 1); memcpy(t, s, n); t[n] = 0;
-    int w = 0, h = 0; CGImageRef im = NULL;
-    char *p = strstr(t, "_width"), *q = strstr(t, "_height"), *d = strchr(t, '{');
-    if (p) w = atoi(p + 6);
-    if (q) h = atoi(q + 7);
-    if (w > 0 && h > 0 && w <= 4096 && h <= 4096 && d) {
-        uint8_t *px = calloc((size_t)w * (size_t)h, 4);
-        int row = (w + 7) / 8;
-        d++;
-        for (int i = 0; i < row * h; i++) {
-            char *e; long v = strtol(d, &e, 0);
-            if (e == d) break;
-            for (int b = 0; b < 8; b++) { int x = i % row * 8 + b; if (x < w && (v >> b & 1)) px[(i / row * w + x) * 4 + 3] = 255; }
-            d = e + strspn(e, ", \t\r\n");
-        }
-        CGColorSpaceRef cs = CGColorSpaceCreateDeviceRGB();
-        CGContextRef c = CGBitmapContextCreate(px, (size_t)w, (size_t)h, 8, (size_t)w * 4, cs, (uint32_t)kCGImageAlphaPremultipliedLast);
-        im = CGBitmapContextCreateImage(c);
-        CGContextRelease(c); CGColorSpaceRelease(cs); free(px);
-    }
-    free(t);
+static CGImageRef xbm(const void *data, size_t n) {
+    int w, h; uint8_t *px = xbm_decode(data, n, &w, &h);
+    if (!px) return NULL;
+    CGColorSpaceRef cs = CGColorSpaceCreateDeviceRGB();
+    CGContextRef c = CGBitmapContextCreate(px, (size_t)w, (size_t)h, 8, (size_t)w * 4, cs, (uint32_t)kCGImageAlphaPremultipliedLast);
+    CGImageRef im = CGBitmapContextCreateImage(c);
+    CGContextRelease(c); CGColorSpaceRelease(cs); free(px);
     return im;
 }
 static double gif_delay(CGImageSourceRef src, size_t i) {
@@ -214,7 +198,7 @@ Image *pf_image_new(const void *data, size_t n) {
             im->delay[im->n] = cnt > 1 ? gif_delay(src, i) : 1;
             im->total += im->delay[im->n++];
         }
-    } else if (memmem(data, n < 2048 ? n : 2048, "#define", 7)) {
+    } else {
         CGImageRef f = xbm(data, n);
         if (f) { im->fr = calloc(1, sizeof *im->fr); im->fr[0] = f; im->n = 1; im->total = 1; im->delay = calloc(1, sizeof(double)); }
     }
