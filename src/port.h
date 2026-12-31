@@ -49,16 +49,16 @@ static inline void port_start(int argc, char **argv) {      /* plain line ends, 
 }
 static inline int make_dir(const char *p) { return _mkdir(p); }
 static inline uint32_t random_bits(void) { unsigned v = 0; rand_s(&v); return v; }
-static inline char *strndup(const char *s, size_t n) {
+static inline char *port_strndup(const char *s, size_t n) {
     size_t k = strnlen(s, n); char *p = malloc(k + 1);
     if (p) { memcpy(p, s, k); p[k] = 0; }
     return p;
 }
-static inline char *strcasestr(const char *s, const char *t) {
+static inline char *port_strcasestr(const char *s, const char *t) {
     size_t n = strlen(t);
     for (; ; s++) { if (!strncasecmp(s, t, n)) return (char *)s; if (!*s) return NULL; }
 }
-static inline char *realpath(const char *p, char *out) {    /* only of what exists, and with / */
+static inline char *port_realpath(const char *p, char *out) {    /* only of what exists, and with / */
     char *r = _access(p, 0) ? NULL : _fullpath(out, p, 0);
     for (char *q = r; q && *q; q++) if (*q == '\\') *q = '/';
     return r;
@@ -96,6 +96,9 @@ static inline time_t port_mktime(struct tm *t) {
     struct tm c = *t; time_t s = _mktime64(&c);
     return s != -1 ? s : port_timegm(t) + port_zone();
 }
+#define strndup port_strndup                         /* newer Windows libraries have some of these */
+#define strcasestr port_strcasestr
+#define realpath port_realpath
 #define timegm port_timegm
 #define mktime port_mktime
 #define gmtime_r port_gmtime

@@ -1,6 +1,5 @@
 /* Linux platform layer: GTK 3 for the window, Cairo and Pango for drawing, GdkPixbuf for pictures. */
 #include "wilbur.h"
-#define GDK_PIXBUF_DISABLE_DEPRECATION_WARNINGS       /* 2.44 wants other libraries for moving pictures */
 #include <gtk/gtk.h>
 #include <limits.h>
 #include <math.h>
@@ -161,20 +160,29 @@ void pf_unclip(void) { cairo_restore(cg); }
 /* ---------- images ---------- */
 struct Image { int w, h; cairo_surface_t *s; GdkPixbufAnimation *an; GdkPixbufAnimationIter *it; };
 
-static cairo_surface_t *still(GdkPixbuf *p) {
-    cairo_surface_t *s = gdk_cairo_surface_create_from_pixbuf(p, 1, NULL);
-    if (cairo_surface_status(s) == CAIRO_STATUS_SUCCESS) return s;
-    cairo_surface_destroy(s);
-    return NULL;
+static cairo_surface_t *still(GdkPixbuf *p) {             /* the GDK function for this needs a screen */
+    int w = gdk_pixbuf_get_width(p), h = gdk_pixbuf_get_height(p), ch = gdk_pixbuf_get_n_channels(p), row = gdk_pixbuf_get_rowstride(p);
+    const guchar *px = gdk_pixbuf_read_pixels(p);
+    cairo_surface_t *s = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, w, h);
+    if (!px || cairo_surface_status(s) != CAIRO_STATUS_SUCCESS) { cairo_surface_destroy(s); return NULL; }
+    for (int y = 0; y < h; y++) {
+        const guchar *f = px + (size_t)y * row;
+        uint32_t *t = (uint32_t *)(cairo_image_surface_get_data(s) + (size_t)y * cairo_image_surface_get_stride(s));
+        for (int x = 0; x < w; x++, f += ch) {
+            uint32_t a = ch == 4 ? f[3] : 255;
+            t[x] = a << 24 | (f[0] * a + 127) / 255 << 16 | (f[1] * a + 127) / 255 << 8 | (f[2] * a + 127) / 255;
+        }
+    }
+    cairo_surface_mark_dirty(s);
+    return s;
 }
-G_GNUC_BEGIN_IGNORE_DEPRECATIONS                         /* animations are told the time in a GTimeVal */
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS                         /* newer versions want other libraries for moving pictures */
 static GdkPixbuf *at_time(Image *im, double t) {
     GTimeVal tv = {(glong)t, (glong)((t - floor(t)) * 1e6)};
     if (!im->it) im->it = gdk_pixbuf_animation_get_iter(im->an, &tv);
     else gdk_pixbuf_animation_iter_advance(im->it, &tv);
     return gdk_pixbuf_animation_iter_get_pixbuf(im->it);
 }
-G_GNUC_END_IGNORE_DEPRECATIONS
 Image *pf_image_new(const void *data, size_t n) {
     if (n < 4) return NULL;
     Image *im = calloc(1, sizeof *im);
@@ -198,6 +206,7 @@ Image *pf_image_new(const void *data, size_t n) {
     if (!im->s) { pf_image_free(im); return NULL; }
     return im;
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 void pf_image_free(Image *im) {
     if (!im) return;
     if (im->it) g_object_unref(im->it);
