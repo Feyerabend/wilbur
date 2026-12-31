@@ -1,5 +1,6 @@
 /* Linux platform layer: GTK 3 for the window, Cairo and Pango for drawing, GdkPixbuf for pictures. */
 #include "wilbur.h"
+#define GDK_PIXBUF_DISABLE_DEPRECATION_WARNINGS       /* 2.44 wants other libraries for moving pictures */
 #include <gtk/gtk.h>
 #include <limits.h>
 #include <math.h>

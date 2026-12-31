@@ -415,7 +415,7 @@ static void try(Node *n) {
     } else bind(&done);
     free(in.gap); free(fin.gap);
 }
-static void sync(Node *n) {
+static void synced(Node *n) {
     Label end = NEW_LABEL, h = NEW_LABEL; Env e = {0};
     ex(n->a); e.lock = new_slot(1) + 1; op(89, 1); store_at(4, e.lock - 1); op(194, -1);
     int start = PC; e.up = env; env = &e; st(n->b); env = e.up;
@@ -453,7 +453,7 @@ static void st(Node *n) {
         else { leave(NULL, NULL); op(177, 0); }
         left(NULL); dead = 1; slot = s; break;
     case N_THROW: ex(n->a); op(191, -1); dead = 1; break;
-    case N_SYNC: sync(n); slot = s; break;
+    case N_SYNC: synced(n); slot = s; break;
     case N_TRY: try(n); slot = s; break;
     case N_CTOR:
         load_at(4, 0); args(n->b); invoke(183, n->cls->name, "<init>", method_desc(n->m), -1 - words(n->m));
